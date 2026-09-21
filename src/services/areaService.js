@@ -1,21 +1,9 @@
-import { AREA_ZONES_DATA } from '../data/mockData';
+import { apiRequest } from './apiService';
 
 export const areaService = {
-  // GET /api/area/analysis
-  async getAreaAnalysis(query = "") {
-    return new Promise((resolve) => {
-      setTimeout(() => {
-        resolve({
-          ok: true,
-          data: {
-            currentArea: "Salt Lake, Sector V",
-            totalRegionalTests: 848,
-            topIsp: "Jio Fiber",
-            confidence: "High",
-            zones: AREA_ZONES_DATA
-          }
-        });
-      }, 300);
-    });
+  // GET /api/area/analysis?q=<query>
+  async getAreaAnalysis(query = '') {
+    const qs = query ? `?q=${encodeURIComponent(query)}` : '';
+    return apiRequest(`/area/analysis${qs}`);
   }
 };

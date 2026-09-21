@@ -1,12 +1,9 @@
-import { ISP_COMPARISON_DATA } from '../data/mockData';
+import { apiRequest } from './apiService';
 
 export const ispService = {
-  // GET /api/isps/compare
+  // GET /api/isps/compare?sort=score|avgDownload|avgPing
   async getIspComparison(filters = {}) {
-    return new Promise((resolve) => {
-      setTimeout(() => {
-        resolve({ ok: true, data: ISP_COMPARISON_DATA });
-      }, 300);
-    });
+    const { sort = 'score' } = filters;
+    return apiRequest(`/isps/compare?sort=${sort}`);
   }
 };
